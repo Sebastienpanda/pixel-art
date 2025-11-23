@@ -1,0 +1,13 @@
+<div class="flex items-center gap-4">
+    <label class="text-gray-300 text-sm font-medium " for="color">Couleur</label>
+    <input
+        (input)="color.set($any($event.target).value)"
+        [value]="color()"
+        class="size-10 rounded-lg cursor-pointer"
+        id="color"
+        type="color">
+    <div
+        [style.background-color]="color()"
+        class="size-10 rounded-lg border-2 border-gray-600">
+    </div>
+</div>

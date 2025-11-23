@@ -1,0 +1,28 @@
+<div class="flex flex-wrap items-center gap-4">
+    <button
+        (click)="toggleEraser.emit()"
+        [class.bg-gray-700]="!isErasing() && hasPixels()"
+        [class.bg-purple-600]="isErasing() && hasPixels()"
+        [class.cursor-not-allowed]="!hasPixels()"
+        [class.hover:bg-gray-600]="!isErasing() && hasPixels()"
+        [class.text-gray-300]="!isErasing() && hasPixels()"
+        [class.text-gray-500]="!hasPixels()"
+        [class.text-white]="isErasing() && hasPixels()"
+        [disabled]="!hasPixels()"
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-350 ease-in-out cursor-pointer">
+        Gomme
+    </button>
+
+    <button
+        (click)="clear.emit()"
+        [class.bg-gray-700]="!hasPixels()"
+        [class.bg-red-600]="hasPixels()"
+        [class.cursor-not-allowed]="!hasPixels()"
+        [class.hover:bg-red-700]="hasPixels()"
+        [class.text-gray-500]="!hasPixels()"
+        [class.text-white]="hasPixels()"
+        [disabled]="!hasPixels()"
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-350 ease-in-out cursor-pointer">
+        Reset
+    </button>
+</div>

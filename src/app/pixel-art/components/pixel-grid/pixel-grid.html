@@ -1,0 +1,15 @@
+<div
+    #gridContainer
+    [style.grid-template-columns]="'repeat(' + gridSize() + ', 1fr)'"
+    (touchstart)="onTouchStart($event)"
+    (touchmove)="onTouchMove($event)"
+    class="grid aspect-square select-none rounded-lg overflow-hidden shadow-inner touch-none">
+    @for (pixel of pixels(); track pixel) {
+        <div
+            (mousedown)="startDrawing.emit(pixel)"
+            (mouseenter)="draw.emit(pixel)"
+            [style.background-color]="pixelColors().get(pixel) ?? '#1f2937'"
+            class="border border-gray-700 cursor-crosshair transition duration-350 ease-in-out hover:brightness-125 hover:z-10 active:brightness-75">
+        </div>
+    }
+</div>
